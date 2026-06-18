@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منصة تميّز | غرفة قيادة التميز</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">تميّز<span>+</span></div>
+    <a href="#home">الرئيسية</a>
+    <a href="#awards-admin">إدارة الجوائز</a>
+    <a href="#command-center">غرفة القيادة</a>
+    <a href="#dashboard">داشبورد التميز</a>
+    <a href="#excellence-center">مركز الجوائز والمعايير</a>
+    <a href="#impact-map">خريطة الأثر</a>
+    <a href="#evidence-map">خريطة الأدلة</a>
+    <a href="#manager">إدارة المحتوى</a>
+    <a href="#viewer">صفحة العرض</a>
+    <a href="#add">إضافة / تعديل</a>
+  </aside>
+
+  <main class="app">
+    <section id="home" class="hero">
+      <div>
+        <p class="pill">منصة التميز المهني للمعلمة</p>
+        <h1>أمل زابن العتيبي</h1>
+        <p class="lead">ثانوية سارة آل الشيخ | إدارة تعليم محافظة الطائف</p>
+        <p class="desc">
+          نظام احترافي لإدارة ملف التميز: يربط كل دليل بالمعايير، ويقيس الأثر والاستدامة،
+          ويعرض الشواهد من ولي الأمر والمعلمة والمديرة والمشرفة والدعم المجتمعي بصورة تنافسية.
+        </p>
+        <a class="btn" href="#excellence-center">عرض مركز الجوائز والمعايير</a>
+        <a class="btn ghost" href="#add">إضافة شاهد</a>
+      </div>
+
+      <div class="hero-panel">
+        <h3>مؤشر جاهزية الجائزة المختارة</h3>
+        <div class="score" id="readyScore">0%</div>
+        <div class="ring-line"><span id="readyBar"></span></div>
+        <p id="readyText">يُحسب تلقائيًا حسب اكتمال المعايير والأثر والاستدامة وتنوع مصادر الأدلة.</p>
+      </div>
+    </section>
+
+    
+
+
+<section id="awards-admin" class="section awards-admin">
+  <h2>🏆 إدارة الجوائز والمعايير</h2>
+  <p class="sub">أضيفي أي جائزة تعليمية، واكتبي معاييرها، ثم اربطي الشواهد والمبادرات والأثر بها. كل شيء قابل للتحرير.</p>
+
+  <div class="award-admin-grid">
+    <div class="award-form-box">
+      <h3 id="awardFormTitle">إضافة جائزة جديدة</h3>
+      <form id="awardForm">
+        <input type="hidden" id="awardEditId" />
+
+        <label>اسم الجائزة</label>
+        <input id="awardName" required placeholder="مثال: جائزة حمدان، ملهم، المعلم المتميز..." />
+
+        <label>وصف مختصر</label>
+        <textarea id="awardDescription" placeholder="اكتبي هدف الجائزة أو الفئة أو ملاحظات التقديم..."></textarea>
+
+        <label>المعايير</label>
+        <textarea id="awardStandards" required placeholder="اكتبي كل معيار في سطر مستقل"></textarea>
+
+        <div class="form-actions">
+          <button type="submit">حفظ الجائزة</button>
+          <button type="button" class="ghost" onclick="resetAwardForm()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="award-list-box">
+      <h3>الجوائز المضافة</h3>
+      <div id="awardsList" class="award-list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="command-center" class="section command-center">
+  <div class="command-header">
+    <div>
+      <p class="pill">غرفة قيادة التميز</p>
+      <h2>لوحة تنفيذية لملفات الجوائز التعليمية</h2>
+      <p class="sub">تصور سريع لقوة الملف: المؤشرات، المعايير، الأثر، الاستدامة، نشر الثقافة، والدعم المجتمعي.</p>
+    </div>
+    <div class="executive-score">
+      <span>الجائزة الحالية</span>
+      <select id="activeAwardSelect" onchange="setActiveAward(this.value)"></select>
+      <b id="execScore">0%</b>
+    </div>
+  </div>
+
+  <div class="exec-grid">
+    <div class="exec-card main">
+      <h3>الأداء العام</h3>
+      <div class="donut-wrap">
+        <div class="donut" id="execDonut"><span id="execDonutText">0%</span></div>
+      </div>
+      <p>مؤشر مركب من اكتمال المعايير، تنوع الأدلة، قوة الأثر، والاستدامة.</p>
+    </div>
+
+    <div class="exec-card">
+      <h3>ملف المعلمة</h3>
+      <div class="school-profile">
+        <div><b>أمل زابن العتيبي</b><span>معلمة أحياء</span></div>
+        <div><b>ثانوية سارة آل الشيخ</b><span>إدارة تعليم محافظة الطائف</span></div>
+        <div><b id="profileEvidence">0</b><span>دليل موثق</span></div>
+      </div>
+    </div>
+
+    <div class="exec-card">
+      <h3>أعلى نقاط القوة</h3>
+      <ul class="check-list" id="strengthList"></ul>
+    </div>
+
+    <div class="exec-card">
+      <h3>أولويات التحسين</h3>
+      <ul class="priority-list" id="priorityList"></ul>
+    </div>
+  </div>
+
+  <div class="mini-kpi-strip" id="miniKpiStrip"></div>
+
+  <div class="visual-grid">
+    <div class="visual-card">
+      <h3>تحليل المعايير</h3>
+      <div id="criteriaBars"></div>
+    </div>
+    <div class="visual-card">
+      <h3>فجوات الدعم</h3>
+      <div class="gap-grid" id="gapGrid"></div>
+    </div>
+    <div class="visual-card">
+      <h3>مصادر الشواهد</h3>
+      <div id="sourceMiniBars"></div>
+    </div>
+    <div class="visual-card">
+      <h3>أبرز توصية</h3>
+      <div class="recommendation-box" id="topRecommendation"></div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="section dashboard-pro">
+  <h2>📊 شاشة المؤشرات الذكية</h2>
+  <p class="sub">تعرض قوة ملف المعلمة بشكل بصري: الجاهزية، الأثر، الاستدامة، تنوع الأدلة، تغطية المعايير، ومصادر الشواهد.</p>
+
+  <div class="dashboard-hero">
+    <div class="main-gauge">
+      <h3>مؤشر الجاهزية العام</h3>
+      <div class="big-ring" id="bigRing"><span id="bigRingText">0%</span></div>
+      <p>نسبة مركبة من تغطية المعايير، الأثر، الاستدامة، وتنوع مصادر الأدلة.</p>
+    </div>
+
+    <div class="smart-alerts">
+      <h3>تنبيهات التحسين</h3>
+      <div id="smartAlerts"></div>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="advanced-metrics">
+    <div class="metric-card"><h3>الأثر</h3><div class="mini-ring" id="impactRing"><span id="impactRingText">0%</span></div></div>
+    <div class="metric-card"><h3>الاستدامة</h3><div class="mini-ring" id="sustainRing"><span id="sustainRingText">0%</span></div></div>
+    <div class="metric-card"><h3>تنوع المصادر</h3><div class="mini-ring" id="sourceRing"><span id="sourceRingText">0%</span></div></div>
+    <div class="metric-card"><h3>تغطية المعايير</h3><div class="mini-ring" id="standardRing"><span id="standardRingText">0%</span></div></div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card"><h3>توزيع الأدلة حسب المعايير</h3><div id="standardChart"></div></div>
+    <div class="chart-card"><h3>مصادر الشواهد</h3><div id="sourceChart"></div></div>
+    <div class="chart-card"><h3>قوة الشواهد</h3><div id="strengthChart"></div></div>
+    <div class="chart-card"><h3>الأقسام</h3><div id="categoryChart"></div></div>
+    <div class="chart-card wide"><h3>مصفوفة الأثر والاستدامة</h3><div id="matrixChart" class="matrix"></div></div>
+    <div class="chart-card wide"><h3>جاهزية المعايير</h3><div id="readinessTable"></div></div>
+  </div>
+</section>
+
+<section id="excellence-center" class="section highlight">
+      <h2>🏆 مركز معايير التميز</h2>
+      <p class="sub">كل معيار يظهر كنظام قياس متكامل: نسبة اكتمال، أدلة، أثر، استدامة، مصادر، ونواقص.</p>
+      <div class="standards-grid" id="standardsGrid"></div>
+    </section>
+
+    <section id="impact-map" class="section">
+      <h2>🌍 خريطة الأثر</h2>
+      <p class="sub">توضح امتداد أثر المعلمة على الطالبات، المدرسة، الأسرة، المجتمع، والمدارس الأخرى.</p>
+      <div class="impact-map">
+        <button onclick="filterByImpact('الطالبات')">👩‍🎓 الطالبات</button>
+        <button onclick="filterByImpact('المدرسة')">🏫 المدرسة</button>
+        <button onclick="filterByImpact('الأسرة')">👨‍👩‍👧 الأسرة</button>
+        <button onclick="filterByImpact('المجتمع')">🤝 المجتمع</button>
+        <button onclick="filterByImpact('مدارس أخرى')">🌐 مدارس أخرى</button>
+        <button onclick="filterByImpact('all')">عرض الكل</button>
+      </div>
+      <div id="impactResults" class="items"></div>
+    </section>
+
+    <section id="evidence-map" class="section highlight">
+      <h2>🧭 خريطة الأدلة الذكية</h2>
+      <div class="evidence-tree">
+        <div class="tree-root">الأدلة</div>
+        <div class="tree-branches">
+          <button onclick="filterBySource('ولي أمر')">ولي أمر</button>
+          <button onclick="filterBySource('معلمة')">معلمة</button>
+          <button onclick="filterBySource('مديرة')">مديرة</button>
+          <button onclick="filterBySource('مشرفة')">مشرفة</button>
+          <button onclick="filterBySource('دعم مجتمعي')">دعم مجتمعي</button>
+          <button onclick="filterBySource('all')">الكل</button>
+        </div>
+      </div>
+      <div id="evidenceResults" class="items"></div>
+    </section>
+
+    <section id="manager" class="section">
+      <h2>إدارة المحتوى</h2>
+      <div class="toolbar">
+        <input id="searchInput" placeholder="بحث بالعنوان، المعيار، المصدر، الأثر..." oninput="renderManager()" />
+        <select id="filterStandard" onchange="renderManager()">
+          <option value="all">كل المعايير</option>
+        </select>
+        <select id="filterSource" onchange="renderManager()">
+          <option value="all">كل المصادر</option>
+          <option>ولي أمر</option><option>معلمة</option><option>مديرة</option><option>مشرفة</option>
+          <option>طالبة</option><option>دعم مجتمعي</option><option>جهة شريكة</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>العنوان</th>
+              <th>المعيار</th>
+              <th>المصدر</th>
+              <th>الأثر</th>
+              <th>الاستدامة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="managerRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="viewer" class="section highlight">
+      <h2>بصمة الأثر | عرض المحكم</h2>
+      <div id="viewerBox" class="viewer-box empty">اضغطي زر "عرض" من إدارة المحتوى أو من مركز الجوائز والمعايير.</div>
+    </section>
+
+    <section id="add" class="section add-panel">
+      <h2 id="formTitle">إضافة شاهد / مبادرة / أثر</h2>
+      <form id="entryForm">
+        <input type="hidden" id="editId" />
+
+        <div class="form-grid">
+          <div>
+            <label>القسم</label>
+            <select id="category" required>
+              <option value="evidence">مكتبة الأدلة</option>
+              <option value="initiative">مبادرة</option>
+              <option value="innovation">ابتكار</option>
+              <option value="research">بحث إجرائي</option>
+              <option value="impact">تعزيز أثر</option>
+              <option value="sustainability">استدامة</option>
+              <option value="community">دعم مجتمعي</option>
+              <option value="voices">ولي أمر / معلمة / مديرة / مشرفة</option>
+              <option value="culture">نشر ثقافة لمدارس أخرى</option>
+              <option value="learningCommunity">مجتمع تعلم مهني</option>
+              <option value="studentSupport">تمكين الطالبات</option>
+            </select>
+          </div>
+          <div>
+            <label>الجائزة المرتبطة</label>
+            <select id="award" onchange="updateStandardOptions()"></select>
+          </div>
+          <div>
+            <label>المعيار المرتبط</label>
+            <select id="standard"></select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label>نوع التوثيق</label>
+            <select id="docType">
+              <option>خطاب رسمي</option><option>شهادة</option><option>صورة</option><option>فيديو</option>
+              <option>استبانة</option><option>تقرير أثر</option><option>رابط تحقق</option><option>QR</option>
+              <option>محضر لقاء</option><option>حقيبة تدريبية</option>
+            </select>
+          </div>
+          <div>
+            <label>مصدر الشاهد</label>
+            <select id="source">
+              <option>المعلمة</option><option>ولي أمر</option><option>معلمة</option><option>مديرة</option>
+              <option>مشرفة</option><option>طالبة</option><option>دعم مجتمعي</option><option>جهة شريكة</option>
+            </select>
+          </div>
+        </div>
+
+        <label>العنوان</label>
+        <input id="title" required placeholder="مثال: شهادة مشرفة تربوية حول أثر نشر التجربة" />
+
+        <label>الوصف</label>
+        <textarea id="description" required placeholder="اكتبي ماذا يوثق هذا الشاهد؟ وكيف يخدم المعيار؟ وما قيمته التنافسية؟"></textarea>
+
+        <div class="form-grid">
+          <div><label>الأثر</label><input id="effect" placeholder="مثال: رفع التحصيل، نقل الخبرة، تحسين الرضا..." /></div>
+          <div><label>مجال الأثر</label>
+            <select id="impactArea">
+              <option>الطالبات</option><option>المدرسة</option><option>الأسرة</option><option>المجتمع</option><option>مدارس أخرى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div><label>الاستدامة</label><input id="sustain" placeholder="مثال: لقاء دوري، حقيبة قابلة للنقل، تطبيق سنوي..." /></div>
+          <div><label>المؤشر / المستفيدون</label><input id="metric" placeholder="مثال: 4 مدارس - 65 معلمة - رضا 96%" /></div>
+        </div>
+
+        <div class="form-grid">
+          <div><label>رابط الشاهد</label><input id="link" placeholder="رابط Drive / YouTube / ملف" /></div>
+          <div><label>قوة الشاهد</label>
+            <select id="strength">
+              <option value="5">عالٍ جدًا</option>
+              <option value="4">عالٍ</option>
+              <option value="3">متوسط</option>
+              <option value="2">بحاجة لتعزيز</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">حفظ وتحديث المؤشرات</button>
+          <button type="button" class="ghost" onclick="resetForm()">إلغاء</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
